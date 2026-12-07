@@ -71,7 +71,10 @@
     }
 
     updateSettings(partial) {
-      this.data.settings = Object.assign({}, this.data.settings, partial);
+      const next = Object.assign({}, this.data.settings, partial);
+      next.volume = Math.max(0, Math.min(100, Number(next.volume) || 0));
+      next.sensitivity = Math.max(25, Math.min(200, Number(next.sensitivity) || 100));
+      this.data.settings = next;
       this.save();
     }
 
