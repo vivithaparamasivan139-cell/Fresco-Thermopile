@@ -2,8 +2,8 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const PORT = 8080;
-const ROOT = __dirname;
+const PORT = Number(process.env.PORT) || 8080;
+const ROOT = path.resolve(__dirname);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -14,7 +14,7 @@ const MIME = {
   '.svg': 'image/svg+xml'
 };
 
-http.createServer((req, res) => {
+const server = http.createServer((req, res) => {
   const urlPath = (req.url || '/').split('?')[0];
   const relPath = urlPath === '/' ? 'index.html' : urlPath.replace(/^\/+/, '');
   const filePath = path.join(ROOT, relPath);
@@ -36,3 +36,9 @@ http.createServer((req, res) => {
 }).listen(PORT, '0.0.0.0', () => {
   console.log(`Fresco Thermophile running at http://localhost:${PORT}`);
 });
+
+function shutdown() {
+  server.close(() => process.exit(0));
+}
+process.on('SIGINT', shutdown);
+process.on('SIGTERM', shutdown);
