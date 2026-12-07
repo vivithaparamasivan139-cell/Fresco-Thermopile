@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#2b1b12" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>G0923: Fresco Thermophile</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- In-Game HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-top">
+        <div class="hud-left">
+          <div class="hud-badge">
+            <span class="hud-label" id="hudLevelTitle">LVL 1</span>
+            <span class="hud-sub" id="hudDoorsCount">Doors: 0/1</span>
+          </div>
+          <div class="hud-meter">
+            <span class="meter-label">Crystal Integrity</span>
+            <div class="meter-bar">
+              <div class="meter-fill health-fill" id="hudHealthBar" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="hud-meter">
+            <span class="meter-label">Lime Plaster Cure</span>
+            <div class="meter-bar">
+              <div class="meter-fill lime-fill" id="hudLimeBar" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div class="hud-score-box">
+            <span class="hud-label">Score</span>
+            <span class="hud-value" id="hudScore">0</span>
+            <span class="hud-combo hidden" id="hudCombo">x2 HARMONY</span>
+          </div>
+          <button class="icon-btn" id="btnRestartTop" title="Restart Level" aria-label="Restart Level">↻</button>
+          <button class="icon-btn" id="btnPause" title="Pause Game" aria-label="Pause Game">❚❚</button>
+        </div>
+      </div>
+
+      <!-- Tutorial / Dynamic Banner -->
+      <div id="hudHint" class="hud-hint hidden"></div>
+
+      <!-- Android / Touch Tilt Controls -->
+      <div id="touchControls" class="touch-controls">
+        <button class="tilt-btn" id="btnTiltLeft" aria-label="Tilt Beam Left">
+          <span class="tilt-arrow">◄</span>
+          <span class="tilt-text">TILT LEFT</span>
+        </button>
+        <div class="tilt-center-hint">
+          <span>Tap tiles to rotate &bull; Tap embers to rekindle</span>
+        </div>
+        <button class="tilt-btn" id="btnTiltRight" aria-label="Tilt Beam Right">
+          <span class="tilt-text">TILT RIGHT</span>
+          <span class="tilt-arrow">►</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN MENU -->
+    <div id="screenMainMenu" class="overlay-screen active">
+      <div class="parchment-card menu-card">
+        <div class="emblem">✦ G0923 ✦</div>
+        <h1 class="game-title">Fresco Thermophile</h1>
+        <p class="game-subtitle">
+          Route cooling ember heat across plaster-mosaic thermopiles to power auxiliary dome doors—while keeping the fragile crystal balanced on the tilting scaffold beam before lime plaster dries.
+        </p>
+
+        <div class="menu-stats" id="menuStats">
+          <span>Progress: <strong id="menuUnlockedText">1 / 5 Levels</strong></span>
+          <span>Stars: <strong id="menuStarsText">0 / 15 ★</strong></span>
+        </div>
+
+        <div class="btn-stack">
+          <button class="btn btn-primary" id="btnPlayContinue">Play Level 1</button>
+          <button class="btn btn-secondary" id="btnLevelSelect">Level Selection</button>
+          <button class="btn btn-secondary" id="btnHowToPlay">How to Play</button>
+          <button class="btn btn-secondary" id="btnSettingsMenu">Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL SELECTION -->
+    <div id="screenLevelSelect" class="overlay-screen">
+      <div class="parchment-card wide-card">
+        <div class="card-header">
+          <h2>Dome Scaffold Stages</h2>
+          <button class="btn btn-small btn-secondary" id="btnBackFromLevels">Back</button>
+        </div>
+        <div id="levelGrid" class="level-grid"></div>
+      </div>
+    </div>
+
+    <!-- HOW TO PLAY -->
+    <div id="screenHowToPlay" class="overlay-screen">
+      <div class="parchment-card wide-card">
+        <div class="card-header">
+          <h2>Master's Field Guide</h2>
+          <button class="btn btn-small btn-secondary" id="btnBackFromGuide">Back</button>
+        </div>
+        <div class="guide-grid">
+          <div class="guide-item">
+            <div class="guide-icon">🔥</div>
+            <h3>1. Route Mosaic Thermopiles</h3>
+            <p>Tap or click mosaic tiles to rotate copper conduits. Connect glowing <strong>Cooling Embers</strong> to locked <strong>Auxiliary Doors</strong> to transfer thermal charge.</p>
+          </div>
+          <div class="guide-item">
+            <div class="guide-icon">⚡</div>
+            <h3>2. Rekindle Cooling Embers</h3>
+            <p>Embers cool over time! Tap an ember brazier directly (or catch falling <strong>Amber Orbs</strong>) to rekindle its heat output.</p>
+          </div>
+          <div class="guide-item">
+            <div class="guide-icon">💎</div>
+            <h3>3. Balance the Crystal</h3>
+            <p>Use <strong>A / D</strong>, <strong>Arrow Keys</strong>, or the <strong>On-Screen Tilt Pads</strong> to keep the fragile crystal centered in the Golden Zone for x2 Harmony speed &amp; score.</p>
+          </div>
+          <div class="guide-item">
+            <div class="guide-icon">🧱</div>
+            <h3>4. Beat the Drying Lime</h3>
+            <p>Power all Auxiliary Doors before <strong>Lime Plaster Cure</strong> hits 100%. Tap calcified crusted tiles twice to chip them clean, and dodge falling plaster chunks!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="screenSettings" class="overlay-screen">
+      <div class="parchment-card">
+        <div class="card-header">
+          <h2>Workshop Settings</h2>
+          <button class="btn btn-small btn-secondary" id="btnBackFromSettings">Back</button>
+        </div>
+        <div class="settings-list">
+          <label class="setting-row">
+            <span>Sound Effects</span>
+            <input type="checkbox" id="optSfx" checked />
+          </label>
+          <label class="setting-row">
+            <span>Volume</span>
+            <input type="range" id="optVolume" min="0" max="100" value="75" />
+          </label>
+          <label class="setting-row">
+            <span>Tilt Sensitivity</span>
+            <input type="range" id="optSensitivity" min="50" max="160" value="100" />
+          </label>
+          <label class="setting-row">
+            <span>Show On-Screen Touch Pads</span>
+            <input type="checkbox" id="optTouchPads" checked />
+          </label>
+        </div>
+        <div class="settings-footer">
+          <button class="btn btn-danger" id="btnResetProgress">Reset Saved Progress</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE -->
+    <div id="screenPause" class="overlay-screen">
+      <div class="parchment-card">
+        <h2>Scaffold Paused</h2>
+        <p class="pause-sub" id="pauseLevelInfo">Level 1</p>
+        <div class="btn-stack">
+          <button class="btn btn-primary" id="btnResume">Resume</button>
+          <button class="btn btn-secondary" id="btnRestartPause">Restart Level</button>
+          <button class="btn btn-secondary" id="btnSettingsPause">Settings</button>
+          <button class="btn btn-secondary" id="btnLevelsPause">Level Selection</button>
+          <button class="btn btn-secondary" id="btnMenuPause">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEVEL COMPLETED -->
+    <div id="screenLevelComplete" class="overlay-screen">
+      <div class="parchment-card">
+        <div class="emblem">✦ STAGE COMPLETE ✦</div>
+        <h2 id="completeTitle">Doors Powered!</h2>
+        <div class="stars-display" id="completeStars">★★★</div>
+        <div class="score-breakdown">
+          <div class="breakdown-row"><span>Base &amp; Harmony Score</span><strong id="bdBaseScore">0</strong></div>
+          <div class="breakdown-row"><span>Crystal Integrity Bonus</span><strong id="bdHealthBonus">0</strong></div>
+          <div class="breakdown-row"><span>Fresh Plaster Time Bonus</span><strong id="bdTimeBonus">0</strong></div>
+          <div class="breakdown-row total"><span>Total Stage Score</span><strong id="bdTotalScore">0</strong></div>
+        </div>
+        <div class="btn-stack">
+          <button class="btn btn-primary" id="btnNextLevel">Next Level</button>
+          <button class="btn btn-secondary" id="btnReplayComplete">Replay Stage</button>
+          <button class="btn btn-secondary" id="btnLevelsComplete">Level Selection</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME OVER -->
+    <div id="screenGameOver" class="overlay-screen">
+      <div class="parchment-card">
+        <div class="emblem danger-emblem">✕ STAGE FAILED ✕</div>
+        <h2 id="gameOverTitle">Fresco Lost</h2>
+        <p class="gameover-reason" id="gameOverReason">The fragile crystal shattered.</p>
+        <div class="score-breakdown">
+          <div class="breakdown-row"><span>Doors Powered</span><strong id="goDoors">0 / 1</strong></div>
+          <div class="breakdown-row total"><span>Stage Score</span><strong id="goScore">0</strong></div>
+        </div>
+        <div class="btn-stack">
+          <button class="btn btn-primary" id="btnRetry">Instant Retry</button>
+          <button class="btn btn-secondary" id="btnLevelsGameOver">Level Selection</button>
+          <button class="btn btn-secondary" id="btnMenuGameOver">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FINAL VICTORY -->
+    <div id="screenVictory" class="overlay-screen">
+      <div class="parchment-card victory-card">
+        <div class="emblem victory-emblem">👑 MASTER OF THE DOME 👑</div>
+        <h1 class="victory-title">Cupola Complete!</h1>
+        <p class="game-subtitle">
+          Every auxiliary door across the Renaissance dome scaffolds is powered, the fragile crystal remains intact, and the fresco masterpiece is immortalized.
+        </p>
+        <div class="stars-display" id="victoryStars">15 / 15 ★</div>
+        <div class="score-breakdown">
+          <div class="breakdown-row"><span>Final Stage Score</span><strong id="vicStageScore">0</strong></div>
+          <div class="breakdown-row total"><span>Total Campaign Score</span><strong id="vicTotalScore">0</strong></div>
+        </div>
+        <div class="btn-stack">
+          <button class="btn btn-primary" id="btnVictoryLevels">Level Selection</button>
+          <button class="btn btn-secondary" id="btnVictoryMenu">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/thermopile.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
