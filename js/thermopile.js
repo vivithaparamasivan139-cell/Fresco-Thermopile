@@ -137,6 +137,9 @@
     }
 
     update(dt, harmonyMultiplier) {
+      if (dt <= 0) {
+        return { newlyPoweredDoors: 0, heatTransferred: 0 };
+      }
       let newlyPoweredDoors = 0;
       let heatTransferred = 0;
 
