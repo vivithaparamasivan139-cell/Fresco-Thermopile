@@ -37,6 +37,14 @@
     }
 
     update(dt, inputDir, sensitivity, beamCenterX, beamCenterY) {
+      if (dt <= 0) {
+        return {
+          fellOff: false,
+          hitDamage: 0,
+          collectedOrb: false,
+          shattered: false
+        };
+      }
       const sens = sensitivity / 100;
       const tiltTorque = inputDir * 2.9 * sens;
 
